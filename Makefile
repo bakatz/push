@@ -16,7 +16,7 @@ clean:
 	@echo "Cleaned up the build directory"
 
 update:
-	go get -u ./...
+	go get $$(go list -m -f '{{if and (not .Indirect) (ne .Main true)}}{{.Path}}{{end}}' all)
 	go mod tidy
 
 .PHONY: $(PLATFORMS) all clean
